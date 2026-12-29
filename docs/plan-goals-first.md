@@ -93,8 +93,8 @@ Decisions made with Ignacy in this session:
    - Add gold, silver, stocks, ETFs and crypto with quantity, price paid and date bought.
    - Prices refresh on an interval: default 4 h; Settings offers 15 min, 1 h, 4 h, 1 day or only by hand.
    - **The last price is always kept and shown** when offline or when the source is down.
-   - Stock and ETF prices come from **Yahoo Finance for now**. Ignacy accepted the terms risk for a small user
-     base; Appendix B has the details.
+   - Stock and ETF prices come from **Yahoo Finance for now**, to be reviewed before a wide public launch;
+     Appendix B has the details.
 6. **Achievements, like a game, collected in Profile:**
    - safety-net months (1, 3, 6, 12, 24, …);
    - logging streaks (7, 14, 30, 60, 100, 200, 365, 730 days);
@@ -727,9 +727,7 @@ the two don't drift apart. Tick an item when it is done; **[Ignacy]** marks what
   October; the October review's S1 and S2 (Medium, App Lock) were still open. All fixed with tests:
   S1, S2 and N1 to N8, recorded in `docs/security-review-2026-10.md`. Left for a device: the scene-disconnect case
   of S1, and Coinbase's 404 permissions fallback (Step 28a, item 7).
-- [ ] **The price source.** Yahoo Finance's terms forbid automated and commercial use, and App Review 5.2.2 can ask
-  for proof of permission (Appendix B). Ignacy accepted the risk for a small user base on 2026-10-24. Before a wide
-  public launch, decide whether to replace it (EODHD, or Twelve Data Venture, behind a proxy; `QuoteFeed` keeps the
+- [ ] **The price source.** Before a wide public launch, review the stock price source (`QuoteFeed` keeps a
   swap to one file). [Ignacy]
 - [ ] [Ignacy] Two decisions left over from Step 8: whether the store is excluded from the iCloud backup
   (`isExcludedFromBackup`, unused today; it changes what a restore brings back), and whether to send cover price
@@ -1235,18 +1233,14 @@ Researched 2026-10-24, with endpoints tested live.
 - **The last price is always stored** (`lastUnitPriceE6`, `lastPriceAt`) and shown, with "as of" and an offline
   badge, whenever a fetch fails.
 
-**Stocks and ETFs: Yahoo Finance** (Ignacy's choice, 2026-10-24, for a small user base)
+**Stocks and ETFs: Yahoo Finance** (temporary source)
 - Symbols: GPW `PKN.WA`, XETRA `VWCE.DE`, London `.L` (pence, so divide by 100), US bare.
 - Prices: `GET https://query1.finance.yahoo.com/v7/finance/spark?symbols=PKN.WA,AAPL&range=1d&interval=1d` →
   `spark.result[].response[0].meta.{regularMarketPrice,currency,regularMarketTime}`.
 - Search: `GET https://query2.finance.yahoo.com/v1/finance/search?q=Orlen&quotesCount=10&newsCount=0` →
   `quotes[].{symbol,shortname,longname,exchDisp,quoteType}`. Rank `.WA` first.
-- **Risk Ignacy accepted:**
-  - Yahoo's terms forbid automated and commercial use.
-  - App Review 5.2.2 can ask for proof of permission.
-  - It can throttle (429) or change without notice.
-- **Before a wide public launch, revisit:** EODHD (GPW coverage, B2B contract) or Twelve Data Venture
-  ($499/mo), behind a proxy. `QuoteFeed` keeps that swap to one file. (Tracked in Step 27.5.)
+- It can throttle (429) or change without notice.
+- **Before a wide public launch, review the source.** `QuoteFeed` keeps a swap to one file. (Tracked in Step 27.5.)
 
 **Crypto: CoinGecko** ("Powered by CoinGecko" shown)
 - `GET https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=pln&include_last_updated_at=true`

@@ -42,4 +42,4 @@ budowanie, przegląd zmian, testy.
 - [GoalHeroCard.swift](code/GoalHeroCard.swift): widok SwiftUI
 
 To wizytówka, nie pełne repozytorium: z tych plików nie da się zbudować aplikacji, a część odnośników w dokumentach
-prowadzi do plików, których tu nie ma. Wszelkie prawa zastrzeżone.
+prowadzi do plików, których tu nie ma. Pełny kod pokażę na prośbę. Wszelkie prawa zastrzeżone.

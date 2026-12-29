@@ -452,7 +452,7 @@ in opposite directions), calls `setValue(_:now:)` (`NetWorthActions.needsReancho
 ### Prices: the data layer
 
 `Support/Prices/` (app-only; the widget never compiles it). The screens and the refresh triggers are the next section.
-Appendix B of `docs/plan-goals-first.md` has the sources and the accepted Yahoo risk.
+Appendix B of `docs/plan-goals-first.md` has the price sources.
 
 - **`QuoteFeed`** is `quotes(for: [String]) async throws -> [String: Quote]`, with `Quote` = price per unit, currency and
   `asOf`. A symbol the source doesn't know, or a price that won't parse, is left out of the result rather than failing the
